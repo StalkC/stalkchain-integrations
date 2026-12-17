@@ -1,0 +1,36 @@
+{
+  "name": "stalkchain-airtable-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StalkChain enrich: fill Airtable fields with Solana token and wallet data from the StalkChain Data API.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && tsc --noEmit -p test && node scripts/bundle.mjs",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@airtable/blocks": "3.0.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^31.3.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
