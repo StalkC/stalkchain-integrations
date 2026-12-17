@@ -1,0 +1,81 @@
+# Slack app manifest for StalkChain. Paste into https://api.slack.com/apps -> Create New App -> From a manifest.
+# Every URL points at the Cloudflare Worker in this folder. If you deploy to a different host than
+# slack.stalkchain.com, replace it here (scripts/validate-manifest.mjs checks they all match).
+_metadata:
+  major_version: 1
+  minor_version: 1
+display_information:
+  name: StalkChain
+  description: Smart-money crypto research on tokens, traders, wallets and alerts
+  background_color: "#1b237a"
+  long_description: |-
+    StalkChain brings smart-money crypto research into the channels where your team already talks.
+
+    *Look things up without leaving Slack*
+    • `/stalkchain token <mint>`: a quality card for a token: organic score, verified status, mint and freeze authority, top-holder and developer concentration, organic versus total volume.
+    • `/stalkchain trader <handle>`: a tracked trader's public track record: PnL, win rate, wallets and current holdings.
+    • `/stalkchain wallet <address>`: what any Solana or EVM wallet holds and what it is worth, across Solana, Ethereum, Base, BNB Chain, Monad, HyperEVM and Robinhood Chain.
+
+    *Token links that explain themselves*
+    Paste a stalkchain.com, DexScreener or Solscan token link and StalkChain adds a card with the token's quality read under the message.
+
+    *Your alerts, in the channel you choose*
+    Price, smart-money, insider, cluster, lock and liquidity alerts you create on StalkChain are posted to the alerts channel you pick, once each.
+
+    StalkChain is read-only research: it never trades, never asks for a wallet and never reads your messages. Each workspace connects its own StalkChain API key from data.stalkchain.com, which is stored encrypted.
+features:
+  app_home:
+    home_tab_enabled: true
+    messages_tab_enabled: false
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: StalkChain
+    always_online: true
+  slash_commands:
+    - command: /stalkchain
+      url: https://slack.stalkchain.com/slack/events
+      description: Look up a token, trader or wallet on StalkChain
+      usage_hint: token <mint> | trader <handle> | wallet <address> | help
+      should_escape: false
+  unfurl_domains:
+    - stalkchain.com
+    - dexscreener.com
+    - solscan.io
+oauth_config:
+  redirect_urls:
+    - https://slack.stalkchain.com/slack/oauth_redirect
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - chat:write.public
+      - links:read
+      - links:write
+      - users:read
+settings:
+  event_subscriptions:
+    request_url: https://slack.stalkchain.com/slack/events
+    bot_events:
+      - app_home_opened
+      - app_uninstalled
+      - link_shared
+      - tokens_revoked
+  interactivity:
+    is_enabled: true
+    request_url: https://slack.stalkchain.com/slack/events
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
+app_directory:
+  app_directory_categories:
+    - Finance
+    - Analytics
+  use_direct_install: true
+  direct_install_url: https://slack.stalkchain.com/slack/install
+  installation_landing_page: https://slack.stalkchain.com/
+  privacy_policy_url: https://data.stalkchain.com/privacy
+  support_url: https://stalkchain.com
+  support_email: support@stalkchain.com
+  supported_languages:
+    - English
+  pricing: Free and paid plans available

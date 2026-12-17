@@ -1,0 +1,32 @@
+{
+  "name": "stalkchain-slack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StalkChain for Slack: token, trader and wallet lookups, link unfurls and alerts in Slack.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "test": "vitest run",
+    "lint": "tsc --noEmit && node scripts/validate-manifest.mjs",
+    "smoke": "node scripts/smoke-catalog.mjs",
+    "screenshots": "./scripts/screenshots.sh",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "slack-cloudflare-workers": "^1.3.10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
