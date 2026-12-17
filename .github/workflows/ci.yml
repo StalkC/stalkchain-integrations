@@ -18,3 +18,22 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run lint -w packages/n8n-nodes-stalkchain
+
+  # Each folder in apps/ is a standalone npm project with its own lockfile
+  # (marketplace apps have unrelated toolchains: Canva, Airtable, Slack, workers).
+  apps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build, test and lint every app
+        run: |
+          shopt -s nullglob
+          for d in apps/*/; do
+            [ -f "$d/package.json" ] || continue
+            echo "::group::$d"
+            (cd "$d" && npm ci && npm run build --if-present && npm test && npm run lint --if-present) || exit 1
+            echo "::endgroup::"
+          done
