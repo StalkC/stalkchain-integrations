@@ -1,0 +1,92 @@
+{
+  "elements": [
+    {
+      "type": "alert-rule-action",
+      "title": "StalkChain: add on-chain context",
+      "settings": {
+        "type": "alert-rule-settings",
+        "uri": "/sentry/alert-action",
+        "description": "Comments on the issue with StalkChain data for the Solana mints and wallets in the event. Uses your StalkChain key.",
+        "required_fields": [
+          {
+            "type": "select",
+            "label": "What to check",
+            "name": "checks",
+            "options": [
+              ["token", "Tokens: safety, quality, liquidity"],
+              ["token+deployer", "Tokens + deployer launch history"],
+              ["wallet", "Wallets: age and funding"],
+              ["all", "Tokens, deployer and wallets"]
+            ]
+          }
+        ],
+        "optional_fields": [
+          {
+            "type": "text",
+            "label": "Extra tag or context keys (key=token or key=wallet, comma separated)",
+            "name": "extra_keys"
+          }
+        ]
+      }
+    },
+    {
+      "type": "issue-link",
+      "create": {
+        "uri": "/sentry/issue-link/create",
+        "required_fields": [
+          {
+            "type": "select",
+            "label": "What to check",
+            "name": "checks",
+            "options": [
+              ["default", "Use my StalkChain settings"],
+              ["token", "Tokens: safety, quality, liquidity"],
+              ["token+deployer", "Tokens + deployer launch history"],
+              ["wallet", "Wallets: age and funding"],
+              ["all", "Tokens, deployer and wallets"]
+            ]
+          }
+        ],
+        "optional_fields": [
+          {
+            "type": "text",
+            "label": "Addresses (leave blank to use the mints and wallets found on this issue)",
+            "name": "address"
+          }
+        ]
+      },
+      "link": {
+        "uri": "/sentry/issue-link/link",
+        "required_fields": [
+          {
+            "type": "textarea",
+            "label": "Solana token mint or wallet address (up to 3)",
+            "name": "address"
+          },
+          {
+            "type": "select",
+            "label": "Address type",
+            "name": "role",
+            "options": [
+              ["unknown", "Detect"],
+              ["token", "Token mint"],
+              ["wallet", "Wallet"]
+            ]
+          }
+        ],
+        "optional_fields": [
+          {
+            "type": "select",
+            "label": "What to check",
+            "name": "checks",
+            "options": [
+              ["default", "Use my StalkChain settings"],
+              ["token+deployer", "Tokens + deployer launch history"],
+              ["all", "Tokens, deployer and wallets"]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
