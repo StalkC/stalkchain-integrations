@@ -1,0 +1,19 @@
+{
+  "baseUrl": "https://data.stalkchain.com/api/v1",
+  "headers": {
+    "Authorization": "Bearer {{connection.apiKey}}",
+    "Accept": "application/json",
+    "User-Agent": "stalkchain-make"
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{ifempty(body.error.message, body)}}",
+      "type": "{{if(statusCode == 401, 'AccountValidationError', if(statusCode == 402, 'InsufficientSpaceError', if(statusCode == 429, 'RateLimitError', 'RuntimeError')))}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

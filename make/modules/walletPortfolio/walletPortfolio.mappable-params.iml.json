@@ -1,0 +1,52 @@
+[
+  {
+    "name": "wallet",
+    "type": "text",
+    "label": "Wallet Address",
+    "required": true,
+    "help": "0x... for EVM chains or a base58 Solana address."
+  },
+  {
+    "name": "chains",
+    "type": "select",
+    "multiple": true,
+    "label": "Chains",
+    "options": [
+      {
+        "label": "Solana",
+        "value": "solana"
+      },
+      {
+        "label": "Ethereum",
+        "value": "ethereum"
+      },
+      {
+        "label": "Base",
+        "value": "base"
+      },
+      {
+        "label": "BNB Chain",
+        "value": "bsc"
+      },
+      {
+        "label": "Monad",
+        "value": "monad"
+      },
+      {
+        "label": "HyperEVM",
+        "value": "hyperliquid"
+      },
+      {
+        "label": "Robinhood Chain",
+        "value": "robinhood"
+      }
+    ],
+    "help": "Leave empty for all chains."
+  },
+  {
+    "name": "minValueUsd",
+    "type": "number",
+    "label": "Minimum Value (USD)",
+    "help": "Hide holdings worth less than this."
+  }
+]

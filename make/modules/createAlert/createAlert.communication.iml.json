@@ -1,0 +1,21 @@
+{
+  "url": "/tools/stalkchain_alert_create",
+  "method": "POST",
+  "body": {
+    "kind": "{{parameters.kind}}",
+    "token": "{{trim(parameters.token)}}",
+    "chain": "{{ifempty(parameters.chain, undefined)}}",
+    "priceUsd": "{{ifempty(parameters.priceUsd, undefined)}}",
+    "minTraders": "{{ifempty(parameters.minTraders, undefined)}}",
+    "channel": "{{if(parameters.webhookUrl, 'webhook', 'email')}}",
+    "webhookUrl": "{{ifempty(parameters.webhookUrl, undefined)}}",
+    "note": "{{ifempty(parameters.note, undefined)}}"
+  },
+  "response": {
+    "output": {
+      "data": "{{body.data}}",
+      "notes": "{{body.notes}}",
+      "credits": "{{body.credits}}"
+    }
+  }
+}

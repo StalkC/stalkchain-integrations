@@ -1,0 +1,15 @@
+{
+  "url": "/tools/stalkchain_fomo_trader_report",
+  "method": "POST",
+  "body": {
+    "trader": "{{replace(trim(parameters.trader), '/^@/', '')}}",
+    "includeTheses": "{{ifempty(parameters.includeTheses, false)}}"
+  },
+  "response": {
+    "output": {
+      "data": "{{body.data}}",
+      "notes": "{{body.notes}}",
+      "credits": "{{body.credits}}"
+    }
+  }
+}

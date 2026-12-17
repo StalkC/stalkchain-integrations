@@ -1,0 +1,17 @@
+{
+  "id": "solana:2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+  "token": "SKYNET",
+  "tokenAddress": "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+  "chain": "solana",
+  "distinctTraders": 2,
+  "firstEntryAt": "2026-12-17T06:27:00.000Z",
+  "lastEntryAt": "2026-12-17T06:28:45.000Z",
+  "traders": [
+    {
+      "handle": "iruletrenches",
+      "userId": "4b5d8c3d-419c-5734-8a9b-830f2c1b4d9d",
+      "usdValue": 25278.01,
+      "at": "2026-12-17T06:28:45.000Z"
+    }
+  ]
+}

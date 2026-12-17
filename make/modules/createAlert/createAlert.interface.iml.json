@@ -1,0 +1,32 @@
+[
+  {
+    "name": "data",
+    "type": "any",
+    "label": "Result"
+  },
+  {
+    "name": "notes",
+    "type": "array",
+    "label": "Notes",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "credits",
+    "type": "collection",
+    "label": "Credits",
+    "spec": [
+      {
+        "name": "charged",
+        "type": "uinteger",
+        "label": "Charged"
+      },
+      {
+        "name": "remaining",
+        "type": "uinteger",
+        "label": "Remaining"
+      }
+    ]
+  }
+]

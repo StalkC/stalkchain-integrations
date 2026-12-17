@@ -1,0 +1,67 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "ID (chain:token)"
+  },
+  {
+    "name": "token",
+    "type": "text",
+    "label": "Token symbol"
+  },
+  {
+    "name": "tokenAddress",
+    "type": "text",
+    "label": "Token address"
+  },
+  {
+    "name": "chain",
+    "type": "text",
+    "label": "Chain"
+  },
+  {
+    "name": "distinctTraders",
+    "type": "uinteger",
+    "label": "Distinct traders"
+  },
+  {
+    "name": "firstEntryAt",
+    "type": "date",
+    "label": "First entry at"
+  },
+  {
+    "name": "lastEntryAt",
+    "type": "date",
+    "label": "Last entry at"
+  },
+  {
+    "name": "traders",
+    "type": "array",
+    "label": "Traders",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "handle",
+          "type": "text",
+          "label": "Handle"
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "label": "User ID"
+        },
+        {
+          "name": "usdValue",
+          "type": "number",
+          "label": "USD value"
+        },
+        {
+          "name": "at",
+          "type": "date",
+          "label": "At"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "url": "/tools/{{parameters.tool}}",
+  "method": "POST",
+  "body": "{{ifempty(parameters.arguments, emptycollection)}}",
+  "response": {
+    "output": {
+      "data": "{{body.data}}",
+      "notes": "{{body.notes}}",
+      "credits": "{{body.credits}}"
+    }
+  }
+}

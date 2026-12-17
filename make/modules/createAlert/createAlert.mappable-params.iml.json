@@ -1,0 +1,112 @@
+[
+  {
+    "name": "kind",
+    "type": "select",
+    "label": "Alert kind",
+    "required": true,
+    "default": "price_above",
+    "options": [
+      {
+        "label": "Price above",
+        "value": "price_above",
+        "nested": [
+          {
+            "name": "priceUsd",
+            "type": "number",
+            "label": "Price (USD)",
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "Price below",
+        "value": "price_below",
+        "nested": [
+          {
+            "name": "priceUsd",
+            "type": "number",
+            "label": "Price (USD)",
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "Smart money buy",
+        "value": "smart_money_buy",
+        "nested": [
+          {
+            "name": "minTraders",
+            "type": "uinteger",
+            "label": "Minimum traders",
+            "default": 2,
+            "validate": {
+              "min": 2,
+              "max": 20
+            }
+          }
+        ]
+      },
+      {
+        "label": "Insider moves supply (Solana)",
+        "value": "insider_moves_supply"
+      },
+      {
+        "label": "Insider buy back (Solana)",
+        "value": "insider_buy_back"
+      },
+      {
+        "label": "Liquidity drop (Solana)",
+        "value": "liquidity_drop"
+      },
+      {
+        "label": "Lock ending (Solana)",
+        "value": "lock_ending"
+      }
+    ]
+  },
+  {
+    "name": "token",
+    "type": "text",
+    "label": "Token address",
+    "required": true,
+    "help": "Mint on Solana, or 0x... address on EVM chains."
+  },
+  {
+    "name": "chain",
+    "type": "select",
+    "label": "Chain",
+    "help": "Defaults to Solana, or Ethereum for 0x addresses.",
+    "options": [
+      {
+        "label": "Solana",
+        "value": "solana"
+      },
+      {
+        "label": "Ethereum",
+        "value": "ethereum"
+      },
+      {
+        "label": "Base",
+        "value": "base"
+      },
+      {
+        "label": "BNB Chain",
+        "value": "bsc"
+      }
+    ]
+  },
+  {
+    "name": "webhookUrl",
+    "type": "url",
+    "label": "Webhook URL",
+    "help": "Discord, Slack or Telegram bot webhook. Leave empty to be emailed at your StalkChain account address."
+  },
+  {
+    "name": "note",
+    "type": "text",
+    "label": "Note",
+    "validate": {
+      "max": 200
+    }
+  }
+]

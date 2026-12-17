@@ -1,0 +1,24 @@
+{
+  "url": "/tools/stalkchain_fomo_multi_trader_entries",
+  "method": "POST",
+  "body": {
+    "windowMinutes": "{{ifempty(parameters.windowMinutes, 60)}}",
+    "minTraders": "{{ifempty(parameters.minTraders, 3)}}",
+    "side": "{{ifempty(parameters.side, 'buy')}}",
+    "chain": "{{ifempty(parameters.chain, undefined)}}",
+    "limit": "{{ifempty(parameters.limit, 20)}}"
+  },
+  "response": {
+    "iterate": "{{body.data.matches}}",
+    "output": {
+      "id": "{{ifempty(item.chain, 'unknown')}}:{{item.tokenAddress}}",
+      "token": "{{item.token}}",
+      "tokenAddress": "{{item.tokenAddress}}",
+      "chain": "{{item.chain}}",
+      "distinctTraders": "{{item.distinctTraders}}",
+      "firstEntryAt": "{{item.firstEntryAt}}",
+      "lastEntryAt": "{{item.lastEntryAt}}",
+      "traders": "{{item.traders}}"
+    }
+  }
+}

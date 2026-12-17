@@ -1,0 +1,11 @@
+{
+  "url": "/tools",
+  "method": "GET",
+  "response": {
+    "iterate": "{{ifempty(body.data.tools, ifempty(body.tools, body.data))}}",
+    "output": {
+      "label": "{{item.name}}",
+      "value": "{{item.name}}"
+    }
+  }
+}

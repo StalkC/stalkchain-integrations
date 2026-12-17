@@ -1,0 +1,17 @@
+{
+  "name": "stalkchain-integrations",
+  "private": true,
+  "description": "Official StalkChain integrations: CLI + SDK, n8n, Zapier, Make, OpenAPI/Postman",
+  "homepage": "https://stalkchain.com",
+  "license": "MIT",
+  "workspaces": [
+    "packages/cli",
+    "packages/n8n-nodes-stalkchain",
+    "packages/zapier"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

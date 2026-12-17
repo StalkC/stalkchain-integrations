@@ -1,0 +1,28 @@
+{
+  "name": "stalkchain",
+  "version": "0.1.0",
+  "description": "StalkChain CLI and SDK: Solana token safety, wallet portfolios, trader leaderboards and 125+ on-chain research tools from your terminal or Node.js",
+  "keywords": ["stalkchain", "crypto", "solana", "onchain", "onchain-analytics", "wallet", "token", "smart-money", "cli", "sdk", "mcp"],
+  "homepage": "https://stalkchain.com",
+  "bugs": { "email": "support@stalkchain.com", "url": "https://github.com/StalkC/stalkchain-integrations/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/StalkC/stalkchain-integrations.git", "directory": "packages/cli" },
+  "license": "MIT",
+  "author": "StalkChain <support@stalkchain.com> (https://stalkchain.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "bin": { "stalkchain": "bin/stalkchain.js" },
+  "files": ["dist", "bin", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+*.tsbuildinfo
+.zapierapprc
+.env
+*.tgz
+.DS_Store

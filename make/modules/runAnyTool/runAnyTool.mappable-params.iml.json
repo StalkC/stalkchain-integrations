@@ -1,0 +1,16 @@
+[
+  {
+    "name": "tool",
+    "type": "select",
+    "label": "Tool",
+    "required": true,
+    "options": "rpc://listTools",
+    "help": "Schemas for every tool: https://data.stalkchain.com/docs"
+  },
+  {
+    "name": "arguments",
+    "type": "any",
+    "label": "Arguments",
+    "help": "A collection with the tool's arguments. Map it from a JSON > Parse JSON module, e.g. {\"chain\":\"solana\",\"address\":\"...\"}."
+  }
+]

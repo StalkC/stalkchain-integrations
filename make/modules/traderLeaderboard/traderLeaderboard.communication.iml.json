@@ -1,0 +1,16 @@
+{
+  "url": "/tools/stalkchain_fomo_leaderboard",
+  "method": "POST",
+  "body": {
+    "window": "{{parameters.window}}",
+    "limit": "{{ifempty(parameters.limit, 50)}}",
+    "verifiedOnly": "{{ifempty(parameters.verifiedOnly, false)}}"
+  },
+  "response": {
+    "output": {
+      "data": "{{body.data}}",
+      "notes": "{{body.notes}}",
+      "credits": "{{body.credits}}"
+    }
+  }
+}

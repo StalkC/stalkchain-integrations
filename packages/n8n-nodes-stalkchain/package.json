@@ -1,0 +1,58 @@
+{
+	"name": "n8n-nodes-stalkchain",
+	"version": "0.1.0",
+	"description": "n8n community node for StalkChain: Solana token safety checks, wallet portfolios, smart-money trader leaderboards, multi-trader entries, alerts and 125+ read-only on-chain research tools",
+	"license": "MIT",
+	"homepage": "https://stalkchain.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"stalkchain",
+		"crypto",
+		"solana",
+		"onchain-analytics",
+		"smart-money"
+	],
+	"author": {
+		"name": "StalkChain",
+		"email": "support@stalkchain.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/StalkC/stalkchain-integrations.git",
+		"directory": "packages/n8n-nodes-stalkchain"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test test/*.test.js",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/StalkChainApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/StalkChain/StalkChain.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.6.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

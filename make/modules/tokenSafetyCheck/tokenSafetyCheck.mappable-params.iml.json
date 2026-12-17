@@ -1,0 +1,9 @@
+[
+  {
+    "name": "token",
+    "type": "text",
+    "label": "Token Mint",
+    "required": true,
+    "help": "Solana token mint address."
+  }
+]

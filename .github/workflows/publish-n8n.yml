@@ -1,0 +1,43 @@
+# Publishes packages/n8n-nodes-stalkchain to npm with a provenance statement.
+# n8n requires GitHub Actions + npm provenance for verified community nodes (since May 1 2026).
+#
+# One-time setup (pick one):
+#   A. npm Trusted Publishing: on npmjs.com > n8n-nodes-stalkchain > Settings > Trusted Publishers,
+#      add GitHub Actions, owner StalkC, repo stalkchain-integrations, workflow publish-n8n.yml.
+#      (The package must exist first: do the very first publish with option B or by hand.)
+#   B. Add an npm granular automation token as the NPM_TOKEN repository secret.
+#
+# Release: bump "version" in packages/n8n-nodes-stalkchain/package.json, commit, then
+#   git tag n8n-nodes-stalkchain-v0.1.0 && git push origin n8n-nodes-stalkchain-v0.1.0
+name: Publish n8n node
+
+on:
+  push:
+    tags:
+      - 'n8n-nodes-stalkchain-v*.*.*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: packages/n8n-nodes-stalkchain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+      - name: Install dependencies
+        run: npm ci
+        working-directory: .
+      - name: Release (lint, build, npm publish --provenance)
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npx n8n-node release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

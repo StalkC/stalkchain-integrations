@@ -1,0 +1,22 @@
+{
+  "url": "https://data.stalkchain.com/api/v1/me",
+  "method": "GET",
+  "headers": {
+    "Authorization": "Bearer {{parameters.apiKey}}",
+    "Accept": "application/json"
+  },
+  "response": {
+    "metadata": {
+      "type": "text",
+      "value": "{{ifempty(body.data.email, 'StalkChain')}}"
+    },
+    "error": {
+      "message": "[{{statusCode}}] {{ifempty(body.error.message, 'Invalid StalkChain API key')}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

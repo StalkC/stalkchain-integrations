@@ -1,0 +1,14 @@
+{
+  "url": "/tools/stalkchain_token_onchain",
+  "method": "POST",
+  "body": {
+    "token": "{{trim(parameters.token)}}"
+  },
+  "response": {
+    "output": {
+      "data": "{{body.data}}",
+      "notes": "{{body.notes}}",
+      "credits": "{{body.credits}}"
+    }
+  }
+}

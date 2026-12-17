@@ -1,0 +1,80 @@
+[
+  {
+    "name": "windowMinutes",
+    "type": "uinteger",
+    "label": "Window (minutes)",
+    "default": 60,
+    "validate": {
+      "min": 1,
+      "max": 1440
+    }
+  },
+  {
+    "name": "minTraders",
+    "type": "uinteger",
+    "label": "Minimum traders",
+    "default": 3,
+    "validate": {
+      "min": 2,
+      "max": 50
+    }
+  },
+  {
+    "name": "side",
+    "type": "select",
+    "label": "Side",
+    "default": "buy",
+    "options": [
+      {
+        "label": "Buy",
+        "value": "buy"
+      },
+      {
+        "label": "Sell",
+        "value": "sell"
+      }
+    ]
+  },
+  {
+    "name": "chain",
+    "type": "select",
+    "label": "Chain",
+    "help": "Leave empty for every chain.",
+    "options": [
+      {
+        "label": "Solana",
+        "value": "solana"
+      },
+      {
+        "label": "Robinhood Chain",
+        "value": "robinhood"
+      },
+      {
+        "label": "Base",
+        "value": "base"
+      },
+      {
+        "label": "BNB Chain",
+        "value": "bsc"
+      },
+      {
+        "label": "Ethereum",
+        "value": "eth"
+      },
+      {
+        "label": "Monad",
+        "value": "monad"
+      }
+    ]
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 20,
+    "validate": {
+      "min": 1,
+      "max": 50
+    }
+  }
+]

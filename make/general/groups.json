@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Tokens",
+    "modules": [
+      "tokenSafetyCheck"
+    ]
+  },
+  {
+    "label": "Wallets",
+    "modules": [
+      "walletPortfolio"
+    ]
+  },
+  {
+    "label": "Traders",
+    "modules": [
+      "traderLeaderboard",
+      "traderReport",
+      "searchMultiTraderEntries"
+    ]
+  },
+  {
+    "label": "Alerts",
+    "modules": [
+      "createAlert"
+    ]
+  },
+  {
+    "label": "Other",
+    "modules": [
+      "runAnyTool"
+    ]
+  }
+]

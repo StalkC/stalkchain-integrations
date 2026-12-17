@@ -1,0 +1,16 @@
+[
+  {
+    "name": "trader",
+    "type": "text",
+    "label": "Trader",
+    "required": true,
+    "help": "Handle (with or without @) or userId."
+  },
+  {
+    "name": "includeTheses",
+    "type": "boolean",
+    "label": "Include theses",
+    "default": false,
+    "help": "Adds the trader's most-liked written theses (extra credits)."
+  }
+]

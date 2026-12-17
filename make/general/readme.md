@@ -1,0 +1,1 @@
+Read-only crypto research from [StalkChain](https://stalkchain.com): Solana token safety, wallet portfolios across 7 chains, smart-money trader leaderboards and reports, multi-trader entries and alerts. StalkChain never trades or moves funds.

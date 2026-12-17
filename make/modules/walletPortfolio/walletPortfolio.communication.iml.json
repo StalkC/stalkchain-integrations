@@ -1,0 +1,16 @@
+{
+  "url": "/tools/stalkchain_wallet_portfolio",
+  "method": "POST",
+  "body": {
+    "wallet": "{{trim(parameters.wallet)}}",
+    "chains": "{{if(length(parameters.chains) > 0, parameters.chains, undefined)}}",
+    "minValueUsd": "{{ifempty(parameters.minValueUsd, undefined)}}"
+  },
+  "response": {
+    "output": {
+      "data": "{{body.data}}",
+      "notes": "{{body.notes}}",
+      "credits": "{{body.credits}}"
+    }
+  }
+}

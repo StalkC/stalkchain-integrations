@@ -1,0 +1,9 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "API Key",
+    "required": true,
+    "help": "Create a key (it starts with `sc_`) at https://data.stalkchain.com/dashboard"
+  }
+]

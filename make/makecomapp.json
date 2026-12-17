@@ -1,0 +1,148 @@
+{
+  "fileVersion": 1,
+  "generalCodeFiles": {
+    "base": "general/base.iml.json",
+    "common": "general/common.json",
+    "readme": "general/readme.md",
+    "groups": "general/groups.json"
+  },
+  "components": {
+    "connection": {
+      "stalkchain": {
+        "label": "StalkChain",
+        "connectionType": "basic",
+        "codeFiles": {
+          "communication": "connections/stalkchain/stalkchain.communication.iml.json",
+          "params": "connections/stalkchain/stalkchain.params.iml.json"
+        }
+      }
+    },
+    "module": {
+      "tokenSafetyCheck": {
+        "label": "Token Safety Check",
+        "description": "Checks a Solana token: total holders, LP burn, mint/freeze authority, top-10 and developer share, snipers, insiders and a risk score.",
+        "moduleType": "action",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/tokenSafetyCheck/tokenSafetyCheck.communication.iml.json",
+          "staticParams": "modules/tokenSafetyCheck/tokenSafetyCheck.static-params.iml.json",
+          "mappableParams": "modules/tokenSafetyCheck/tokenSafetyCheck.mappable-params.iml.json",
+          "interface": "modules/tokenSafetyCheck/tokenSafetyCheck.interface.iml.json",
+          "samples": "modules/tokenSafetyCheck/tokenSafetyCheck.samples.iml.json",
+          "scope": "modules/tokenSafetyCheck/tokenSafetyCheck.scope.iml.json"
+        },
+        "actionCrud": "read"
+      },
+      "walletPortfolio": {
+        "label": "Get Wallet Portfolio",
+        "description": "Gets every token any EVM or Solana wallet holds and its USD value, across 7 chains.",
+        "moduleType": "action",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/walletPortfolio/walletPortfolio.communication.iml.json",
+          "staticParams": "modules/walletPortfolio/walletPortfolio.static-params.iml.json",
+          "mappableParams": "modules/walletPortfolio/walletPortfolio.mappable-params.iml.json",
+          "interface": "modules/walletPortfolio/walletPortfolio.interface.iml.json",
+          "samples": "modules/walletPortfolio/walletPortfolio.samples.iml.json",
+          "scope": "modules/walletPortfolio/walletPortfolio.scope.iml.json"
+        },
+        "actionCrud": "read"
+      },
+      "traderLeaderboard": {
+        "label": "Get Trader Leaderboard",
+        "description": "Gets the top traders by PnL for 24h, 7d, 30d or all time.",
+        "moduleType": "action",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/traderLeaderboard/traderLeaderboard.communication.iml.json",
+          "staticParams": "modules/traderLeaderboard/traderLeaderboard.static-params.iml.json",
+          "mappableParams": "modules/traderLeaderboard/traderLeaderboard.mappable-params.iml.json",
+          "interface": "modules/traderLeaderboard/traderLeaderboard.interface.iml.json",
+          "samples": "modules/traderLeaderboard/traderLeaderboard.samples.iml.json",
+          "scope": "modules/traderLeaderboard/traderLeaderboard.scope.iml.json"
+        },
+        "actionCrud": "read"
+      },
+      "traderReport": {
+        "label": "Get Trader Report",
+        "description": "Gets a tracked trader's public track record: PnL, win rate, wallets, holdings and closed positions.",
+        "moduleType": "action",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/traderReport/traderReport.communication.iml.json",
+          "staticParams": "modules/traderReport/traderReport.static-params.iml.json",
+          "mappableParams": "modules/traderReport/traderReport.mappable-params.iml.json",
+          "interface": "modules/traderReport/traderReport.interface.iml.json",
+          "samples": "modules/traderReport/traderReport.samples.iml.json",
+          "scope": "modules/traderReport/traderReport.scope.iml.json"
+        },
+        "actionCrud": "read"
+      },
+      "searchMultiTraderEntries": {
+        "label": "Search Multi-Trader Entries",
+        "description": "Returns tokens that several tracked traders entered in the same window, one bundle per token.",
+        "moduleType": "search",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/searchMultiTraderEntries/searchMultiTraderEntries.communication.iml.json",
+          "staticParams": "modules/searchMultiTraderEntries/searchMultiTraderEntries.static-params.iml.json",
+          "mappableParams": "modules/searchMultiTraderEntries/searchMultiTraderEntries.mappable-params.iml.json",
+          "interface": "modules/searchMultiTraderEntries/searchMultiTraderEntries.interface.iml.json",
+          "samples": "modules/searchMultiTraderEntries/searchMultiTraderEntries.samples.iml.json",
+          "scope": "modules/searchMultiTraderEntries/searchMultiTraderEntries.scope.iml.json"
+        }
+      },
+      "createAlert": {
+        "label": "Create an Alert",
+        "description": "Creates an alert that notifies you once by email or webhook when a token crosses a price or tracked traders buy it.",
+        "moduleType": "action",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/createAlert/createAlert.communication.iml.json",
+          "staticParams": "modules/createAlert/createAlert.static-params.iml.json",
+          "mappableParams": "modules/createAlert/createAlert.mappable-params.iml.json",
+          "interface": "modules/createAlert/createAlert.interface.iml.json",
+          "samples": "modules/createAlert/createAlert.samples.iml.json",
+          "scope": "modules/createAlert/createAlert.scope.iml.json"
+        },
+        "actionCrud": "create"
+      },
+      "runAnyTool": {
+        "label": "Run Any Tool",
+        "description": "Runs any of the 125+ StalkChain research tools.",
+        "moduleType": "action",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "modules/runAnyTool/runAnyTool.communication.iml.json",
+          "staticParams": "modules/runAnyTool/runAnyTool.static-params.iml.json",
+          "mappableParams": "modules/runAnyTool/runAnyTool.mappable-params.iml.json",
+          "interface": "modules/runAnyTool/runAnyTool.interface.iml.json",
+          "samples": "modules/runAnyTool/runAnyTool.samples.iml.json",
+          "scope": "modules/runAnyTool/runAnyTool.scope.iml.json"
+        }
+      }
+    },
+    "rpc": {
+      "listTools": {
+        "label": "List Tools",
+        "connection": "stalkchain",
+        "codeFiles": {
+          "communication": "rpcs/listTools/listTools.communication.iml.json",
+          "params": "rpcs/listTools/listTools.params.iml.json"
+        }
+      }
+    },
+    "function": {},
+    "webhook": {}
+  },
+  "app": {
+    "name": "stalkchain",
+    "label": "StalkChain",
+    "description": "Read-only crypto research: token safety, wallet portfolios, smart-money traders and alerts.",
+    "theme": "#2D5BE3",
+    "language": "en",
+    "audience": "global",
+    "countries": null,
+    "icon": "logo.png"
+  }
+}
