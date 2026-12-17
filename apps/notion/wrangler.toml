@@ -1,0 +1,29 @@
+# StalkChain for Notion. No account_id here: wrangler picks the logged-in account.
+name = "stalkchain-notion"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Every 15 minutes: refresh rows with "Refresh" ticked, generate requested trader
+# reports, and run the full watchlist refresh for workspaces whose interval is due.
+# /icon.png (StalkChain logo) is served from public/ before the worker runs.
+[assets]
+directory = "./public"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+# Public origin of this worker. The Notion redirect URI is PUBLIC_URL + /oauth/callback.
+PUBLIC_URL = "https://notion.stalkchain.com"
+STALKCHAIN_BASE_URL = "https://data.stalkchain.com"
+
+# Create with: npx wrangler kv namespace create INSTALLS, then paste the id.
+[[kv_namespaces]]
+binding = "INSTALLS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (never committed), set with `npx wrangler secret put <NAME>`:
+#   NOTION_CLIENT_ID      OAuth client ID of the public Notion integration
+#   NOTION_CLIENT_SECRET  OAuth client secret
+#   ENCRYPTION_KEY        base64 of 32 random bytes (openssl rand -base64 32)
