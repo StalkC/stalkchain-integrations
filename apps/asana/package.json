@@ -1,0 +1,29 @@
+{
+  "name": "stalkchain-asana",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StalkChain for Asana: live token and trader widgets, lookup, modal form and a rule action, served by a Cloudflare Worker app server.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "tsc --noEmit && eslint .",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "screenshots": "tsx scripts/render-listing.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

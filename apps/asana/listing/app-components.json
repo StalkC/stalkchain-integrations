@@ -1,0 +1,40 @@
+{
+  "_comment": "Values to enter in the Asana developer console (https://app.asana.com/0/my-apps > your app > App components). Replace ORIGIN with the deployed worker origin (APP_ORIGIN in wrangler.toml).",
+  "origin": "https://stalkchain-asana.stalkchain.workers.dev",
+  "oauth": {
+    "redirect_url": "https://stalkchain-asana.stalkchain.workers.dev/oauth/callback"
+  },
+  "app_components": {
+    "authentication_url": "https://stalkchain-asana.stalkchain.workers.dev/auth",
+    "app_server_url": "https://stalkchain-asana.stalkchain.workers.dev",
+    "entry_point": {
+      "button_text": "Add StalkChain research"
+    },
+    "widget": {
+      "widget_metadata_url": "https://stalkchain-asana.stalkchain.workers.dev/widget",
+      "match_resource_url_pattern": "https:\\/\\/stalkchain-asana\\.stalkchain\\.workers\\.dev\\/r\\/.*"
+    },
+    "lookup": {
+      "resource_attach_url": "https://stalkchain-asana.stalkchain.workers.dev/lookup/attach",
+      "typeahead_url": "https://stalkchain-asana.stalkchain.workers.dev/lookup/typeahead",
+      "placeholder_text": "Token address or trader @handle"
+    },
+    "modal_form": {
+      "form_metadata_url": "https://stalkchain-asana.stalkchain.workers.dev/form/metadata"
+    },
+    "rule_actions": [
+      {
+        "display_name": "Add StalkChain research to task",
+        "run_action_url": "https://stalkchain-asana.stalkchain.workers.dev/rule/research/run",
+        "form_metadata_url": "https://stalkchain-asana.stalkchain.workers.dev/rule/research/metadata",
+        "on_change_url_note": "Optional: https://stalkchain-asana.stalkchain.workers.dev/rule/research/change (no watched fields today)"
+      },
+      {
+        "display_name": "Create tasks from StalkChain alerts",
+        "run_action_url": "https://stalkchain-asana.stalkchain.workers.dev/rule/alerts/run",
+        "form_metadata_url": "https://stalkchain-asana.stalkchain.workers.dev/rule/alerts/metadata",
+        "on_change_url_note": "Optional: https://stalkchain-asana.stalkchain.workers.dev/rule/alerts/change (no watched fields today)"
+      }
+    ]
+  }
+}
