@@ -1,0 +1,25 @@
+---
+/**
+ * Server-rendered StalkChain card for Astro-based EmDash themes.
+ * Copy into src/components/ and use: <StalkChainCard kind="token" id="<mint>" />
+ * The card is fetched from the plugin's public route on this same site (cached by the plugin),
+ * so pages stay fast and no API key is exposed.
+ */
+interface Props {
+	kind: "token" | "trader";
+	id: string;
+}
+const { kind, id } = Astro.props;
+let html = "";
+try {
+	const url = new URL("/_emdash/api/plugins/stalkchain-token-card/card", Astro.url.origin);
+	url.searchParams.set("kind", kind);
+	url.searchParams.set("id", id);
+	const res = await fetch(url, { headers: { Accept: "application/json" } });
+	const body = await res.json();
+	html = typeof body?.data?.html === "string" ? body.data.html : "";
+} catch {
+	html = "";
+}
+---
+{html && <Fragment set:html={html} />}

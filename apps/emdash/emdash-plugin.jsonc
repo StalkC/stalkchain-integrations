@@ -1,0 +1,59 @@
+{
+	"$schema": "./node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+
+	"slug": "stalkchain-token-card",
+	// TODO(Antoine): replace with the DID of the Atmosphere account that publishes this plugin.
+	// `npx emdash-plugin login <handle>` then `npx emdash-plugin whoami` prints it. See NEEDS-ANTOINE.md.
+	// The placeholder keeps validate/build/test runnable; publish refuses it because no session owns it.
+	"publisher": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+
+	"license": "MIT",
+	"author": { "name": "StalkChain", "url": "https://stalkchain.com", "email": "support@stalkchain.com" },
+	"security": { "email": "support@stalkchain.com" },
+	"description": "Live Solana token and trader cards from StalkChain in your posts: price, 24h change, holders, safety and tracked-trader holders.",
+	"repo": "https://github.com/StalkC/stalkchain-integrations",
+
+	// Registry listing (rendered on the plugin's registry page).
+	"name": "StalkChain token card",
+	"keywords": ["solana", "crypto", "token", "stalkchain", "embed"],
+	"sections": {
+		"description": { "file": "listing/description.md" },
+		"installation": { "file": "listing/installation.md" },
+		"faq": { "file": "listing/faq.md" },
+		"security": { "file": "listing/security.md" }
+	},
+	"release": {
+		"artifacts": {
+			"icon": { "file": "listing/icon.png" },
+			"screenshots": [{ "file": "listing/screenshots/token-card.png" }, { "file": "listing/screenshots/trader-card.png" }]
+		}
+	},
+
+	// Trust contract. Only outbound HTTPS to the StalkChain Data API, nothing else.
+	"capabilities": ["network:request"],
+	"allowedHosts": ["data.stalkchain.com"],
+	"storage": {
+		// Cards an editor added on the admin page. The public card route serves only these.
+		"cards": { "indexes": ["kind", "addedAt"] }
+	},
+
+	"admin": {
+		"pages": [{ "path": "/cards", "label": "StalkChain cards", "icon": "chart" }],
+		"widgets": [{ "id": "status", "title": "StalkChain cards", "size": "third" }],
+		"settingsSchema": {
+			"apiKey": {
+				"type": "secret",
+				"label": "StalkChain API key",
+				"description": "Your own key (sc_...) from https://data.stalkchain.com/dashboard. Card refreshes use calls from your StalkChain plan."
+			},
+			"cacheMinutes": {
+				"type": "number",
+				"label": "Cache minutes",
+				"description": "How long a card is served from cache before it is refreshed.",
+				"default": 10,
+				"min": 1,
+				"max": 1440
+			}
+		}
+	}
+}
