@@ -1,0 +1,34 @@
+{
+  "name": "stalkchain-linear",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StalkChain for Linear: an OAuth app (Cloudflare Worker) that turns StalkChain alerts into Linear issues and adds StalkChain research to issues that mention a Solana token mint or a trader handle.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run --outdir dist",
+    "showcase": "esbuild scripts/showcase.ts --bundle --platform=node --format=esm --outfile=dist/showcase.mjs && node dist/showcase.mjs listing/showcase-html && for f in 1-alert-issue 2-research-comment 3-settings; do playwright screenshot --viewport-size=1600,1000 --wait-for-timeout=300 \"file://$PWD/listing/showcase-html/$f.html\" \"listing/screenshots/$f.png\"; done"
+  },
+  "dependencies": {
+    "@linear/sdk": "^104.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  }
+}

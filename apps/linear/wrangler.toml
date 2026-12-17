@@ -1,0 +1,29 @@
+# StalkChain for Linear. No account_id here: wrangler uses the logged-in account.
+name = "stalkchain-linear"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# @linear/sdk verifies webhook signatures with node:crypto.
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Public base URL of this worker, used for the OAuth redirect URI.
+PUBLIC_URL = "https://stalkchain-linear.YOUR-SUBDOMAIN.workers.dev"
+STALKCHAIN_BASE_URL = "https://data.stalkchain.com"
+
+# One record per Linear workspace: OAuth tokens, encrypted StalkChain key, settings, dedupe marks.
+# Create it with `npx wrangler kv namespace create STORE` and paste the id.
+[[kv_namespaces]]
+binding = "STORE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Poll every installed workspace's fired StalkChain alerts (free) and, when switched on, the live feed.
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Secrets (never committed), set with `npx wrangler secret put <NAME>`:
+#   LINEAR_CLIENT_ID, LINEAR_CLIENT_SECRET, LINEAR_WEBHOOK_SECRET,
+#   ENCRYPTION_KEY (32 random bytes, base64), SESSION_SECRET (random string)
+
+# Static files (the icon used by the settings pages).
+[assets]
+directory = "./public"
