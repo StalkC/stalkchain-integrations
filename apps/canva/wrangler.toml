@@ -1,0 +1,22 @@
+# Cloudflare Worker for the StalkChain Canva app: OAuth bridge (user's own StalkChain API key) + card API.
+# No account_id here: `wrangler login` picks the account. Secrets are set with `wrangler secret put`.
+name = "stalkchain-canva"
+main = "backend/worker.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Developer Portal > your app > Auth providers > "Redirect URL" (comma-separate several).
+ALLOWED_REDIRECT_URIS = "REPLACE_WITH_CANVA_REDIRECT_URL"
+# https://app-<app id in lowercase>.canva-apps.com (Developer Portal > Security / app origin).
+CANVA_APP_ORIGIN = "REPLACE_WITH_CANVA_APP_ORIGIN"
+# Any public identifier; paste the same value as "Client ID" in Developer Portal > Auth providers.
+OAUTH_CLIENT_ID = "stalkchain-canva"
+
+# Secrets (never committed):
+#   wrangler secret put OAUTH_CLIENT_SECRET     # paste the same value as "Client secret" in the portal
+#   wrangler secret put TOKEN_ENCRYPTION_KEY    # openssl rand -base64 32
+
+[[kv_namespaces]]
+# wrangler kv namespace create TOKENS  -> paste the id it prints
+binding = "TOKENS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
