@@ -1,0 +1,22 @@
+# StalkChain for Sentry. No account_id here: wrangler uses the logged-in account.
+name = "stalkchain-sentry"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Public origin of this worker. Sentry's webhook URL is <PUBLIC_URL>/webhook and the redirect URL <PUBLIC_URL>/setup.
+PUBLIC_URL = "https://stalkchain-sentry.YOUR-SUBDOMAIN.workers.dev"
+SENTRY_URL = "https://sentry.io"
+SENTRY_APP_SLUG = "stalkchain"
+STALKCHAIN_BASE_URL = "https://data.stalkchain.com"
+
+# One record per Sentry installation (Sentry tokens, encrypted StalkChain key, settings),
+# plus 15-minute answer cache, dedupe marks and 30-day report pages.
+# Create it with `npx wrangler kv namespace create STORE` and paste the id.
+[[kv_namespaces]]
+binding = "STORE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (never committed), set with `npx wrangler secret put <NAME>`:
+#   SENTRY_CLIENT_ID, SENTRY_CLIENT_SECRET   from the Sentry integration's Credentials section
+#   ENCRYPTION_KEY                           32 random bytes, base64 (openssl rand -base64 32)

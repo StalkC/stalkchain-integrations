@@ -1,0 +1,30 @@
+{
+  "name": "stalkchain-sentry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StalkChain for Sentry: a Sentry public integration (Cloudflare Worker) that adds Solana token safety, liquidity, deployer history and wallet age/funding to Sentry issues whose events carry a token mint or wallet address.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && wrangler deploy --dry-run --outdir dist",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "screenshots": "bash scripts/shoot.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  }
+}
