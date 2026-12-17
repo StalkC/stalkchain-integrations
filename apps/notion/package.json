@@ -1,0 +1,32 @@
+{
+  "name": "stalkchain-notion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StalkChain for Notion: a public Notion integration (Cloudflare Worker) that fills a watchlist database with live StalkChain token and wallet data and writes trader reports.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run --outdir dist",
+    "listing:screens": "bash scripts/shoot.sh"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.35.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  }
+}
