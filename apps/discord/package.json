@@ -1,0 +1,28 @@
+{
+  "name": "stalkchain-discord",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StalkChain for Discord: read-only token, wallet, trader and smart-money lookups as slash commands.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "test": "vitest run && npm run e2e",
+    "e2e": "node scripts/e2e.mjs",
+    "lint": "tsc --noEmit && node scripts/validate-manifest.mjs",
+    "smoke": "node scripts/smoke-catalog.mjs",
+    "screenshots": "./scripts/screenshots.sh",
+    "configure": "node scripts/configure-app.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
