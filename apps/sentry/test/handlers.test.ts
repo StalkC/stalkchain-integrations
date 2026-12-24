@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { encryptSecret, sha256Hex } from '../src/crypto';
 import { handle } from '../src/index';
 import { DEFAULT_SETTINGS, type Installation } from '../src/store';
@@ -8,6 +8,9 @@ import {
 } from './helpers';
 
 const NOW = Date.parse('2026-12-17T12:00:00Z');
+// The Sentry client compares token expiry with the real clock, so the fixtures need it pinned too.
+beforeAll(() => void vi.useFakeTimers({ now: NOW, toFake: ['Date'] }));
+afterAll(() => void vi.useRealTimers());
 const ISSUE = '1117540176';
 const MANAGE = 'manage-token-abc';
 
