@@ -24,6 +24,7 @@ Every package calls the same REST API: `POST https://data.stalkchain.com/api/v1/
 | [`apps/sentry`](apps/sentry) | Sentry integration: on-chain context for errors that carry a token or wallet | Sentry integrations | Not published yet ([owner steps](apps/sentry/NEEDS-ANTOINE.md)) |
 | [`apps/emdash`](apps/emdash) | EmDash plugin: live token and trader cards in posts | EmDash plugin registry | Not published yet ([owner steps](apps/emdash/NEEDS-ANTOINE.md)) |
 | [`apps/slack`](apps/slack) | Slack app: slash commands, link unfurls, alerts to a channel | Slack Marketplace (after 10 active workspaces) | Not published yet ([owner steps](apps/slack/NEEDS-ANTOINE.md)) |
+| [`apps/discord`](apps/discord) | Discord app: token, wallet, trader and smart-money slash commands | Discord App Directory | Not published yet ([owner steps](apps/discord/NEEDS-ANTOINE.md)) |
 
 The MCP server for Claude, ChatGPT, Cursor and other AI clients lives at `https://data.stalkchain.com/mcp`
 (see [stalkchain-plugin](https://github.com/StalkC/stalkchain-plugin)).

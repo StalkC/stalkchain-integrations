@@ -1,0 +1,19 @@
+# StalkChain for Discord. account_id is intentionally not committed: `wrangler login` picks it up.
+name = "stalkchain-discord"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Both are public values from the Discord Developer Portal > General Information.
+DISCORD_APPLICATION_ID = "REPLACE_WITH_APPLICATION_ID"
+DISCORD_PUBLIC_KEY = "REPLACE_WITH_PUBLIC_KEY"
+STALKCHAIN_BASE_URL = "https://data.stalkchain.com"
+
+# Create with `npx wrangler kv namespace create STALKCHAIN_KEYS` and paste the id (see NEEDS-ANTOINE.md).
+[[kv_namespaces]]
+binding = "STALKCHAIN_KEYS"
+id = "REPLACE_WITH_STALKCHAIN_KEYS_ID"
+
+# Secret (never committed), set with `npx wrangler secret put SETTINGS_ENCRYPTION_KEY`:
+#   32 random bytes, base64: `openssl rand -base64 32`
+# The Discord bot token is NOT a Worker secret: only scripts/configure-app.mjs uses it, on your machine.

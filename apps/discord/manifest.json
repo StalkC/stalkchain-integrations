@@ -1,0 +1,302 @@
+{
+  "host": "https://discord.stalkchain.com",
+  "application": {
+    "description": "Read-only crypto research in your server. Check a token, open a wallet, look up a trader, or see what several tracked traders just bought.\n\nStart with /stalkchain help. Setup guide: https://discord.stalkchain.com/setup",
+    "tags": [
+      "crypto",
+      "solana",
+      "research",
+      "trading data",
+      "wallets"
+    ],
+    "integration_types_config": {
+      "0": {
+        "oauth2_install_params": {
+          "scopes": [
+            "applications.commands"
+          ],
+          "permissions": "0"
+        }
+      },
+      "1": {
+        "oauth2_install_params": {
+          "scopes": [
+            "applications.commands"
+          ],
+          "permissions": "0"
+        }
+      }
+    },
+    "interactions_endpoint_url": "https://discord.stalkchain.com/interactions",
+    "event_webhooks_url": "https://discord.stalkchain.com/events",
+    "event_webhooks_status": 2,
+    "event_webhooks_types": [
+      "APPLICATION_DEAUTHORIZED"
+    ]
+  },
+  "commands": [
+    {
+      "name": "stalkchain",
+      "type": 1,
+      "description": "Crypto research: tokens, wallets, traders and smart money",
+      "integration_types": [
+        0,
+        1
+      ],
+      "contexts": [
+        0,
+        1,
+        2
+      ],
+      "options": [
+        {
+          "type": 1,
+          "name": "token",
+          "description": "Check a token: quality for a Solana mint, price and market cap for a 0x address",
+          "options": [
+            {
+              "type": 3,
+              "name": "address",
+              "description": "Solana mint or 0x contract address",
+              "required": true,
+              "min_length": 32,
+              "max_length": 44
+            },
+            {
+              "type": 3,
+              "name": "chain",
+              "description": "For 0x addresses only. Default: Ethereum",
+              "choices": [
+                {
+                  "name": "Ethereum",
+                  "value": "ethereum"
+                },
+                {
+                  "name": "Base",
+                  "value": "base"
+                },
+                {
+                  "name": "BNB Chain",
+                  "value": "bsc"
+                },
+                {
+                  "name": "Robinhood Chain",
+                  "value": "robinhood"
+                },
+                {
+                  "name": "Monad",
+                  "value": "monad"
+                },
+                {
+                  "name": "HyperEVM",
+                  "value": "hyperliquid"
+                }
+              ]
+            },
+            {
+              "type": 5,
+              "name": "private",
+              "description": "Show the answer only to you"
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "wallet",
+          "description": "See what a Solana or EVM wallet holds and what it is worth",
+          "options": [
+            {
+              "type": 3,
+              "name": "address",
+              "description": "Solana or 0x wallet address",
+              "required": true,
+              "min_length": 32,
+              "max_length": 44
+            },
+            {
+              "type": 5,
+              "name": "private",
+              "description": "Show the answer only to you"
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "trader",
+          "description": "See one tracked trader's PnL, win rate and top holdings",
+          "options": [
+            {
+              "type": 3,
+              "name": "handle",
+              "description": "Trader handle, for example unipcs",
+              "required": true,
+              "max_length": 65
+            },
+            {
+              "type": 5,
+              "name": "private",
+              "description": "Show the answer only to you"
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "traders",
+          "description": "Rank the most profitable tracked traders",
+          "options": [
+            {
+              "type": 3,
+              "name": "window",
+              "description": "Ranking period. Default: 7 days",
+              "choices": [
+                {
+                  "name": "24 hours",
+                  "value": "24h"
+                },
+                {
+                  "name": "7 days",
+                  "value": "7d"
+                },
+                {
+                  "name": "30 days",
+                  "value": "30d"
+                },
+                {
+                  "name": "All time",
+                  "value": "all"
+                }
+              ]
+            },
+            {
+              "type": 5,
+              "name": "private",
+              "description": "Show the answer only to you"
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "smart-money",
+          "description": "Find tokens that several tracked traders just bought",
+          "options": [
+            {
+              "type": 4,
+              "name": "window",
+              "description": "How far back to look. Default: 1 hour",
+              "choices": [
+                {
+                  "name": "15 minutes",
+                  "value": 15
+                },
+                {
+                  "name": "1 hour",
+                  "value": 60
+                },
+                {
+                  "name": "6 hours",
+                  "value": 360
+                },
+                {
+                  "name": "24 hours",
+                  "value": 1440
+                }
+              ]
+            },
+            {
+              "type": 3,
+              "name": "chain",
+              "description": "Only this chain. Default: all",
+              "choices": [
+                {
+                  "name": "Solana",
+                  "value": "solana"
+                },
+                {
+                  "name": "Ethereum",
+                  "value": "ethereum"
+                },
+                {
+                  "name": "Base",
+                  "value": "base"
+                },
+                {
+                  "name": "BNB Chain",
+                  "value": "bsc"
+                },
+                {
+                  "name": "Robinhood Chain",
+                  "value": "robinhood"
+                },
+                {
+                  "name": "Monad",
+                  "value": "monad"
+                }
+              ]
+            },
+            {
+              "type": 5,
+              "name": "private",
+              "description": "Show the answer only to you"
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "connect",
+          "description": "Connect a StalkChain API key",
+          "options": [
+            {
+              "type": 3,
+              "name": "for",
+              "description": "Whose key to connect",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Just me",
+                  "value": "me"
+                },
+                {
+                  "name": "This server (needs Manage Server)",
+                  "value": "server"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "status",
+          "description": "See which StalkChain keys are connected"
+        },
+        {
+          "type": 1,
+          "name": "disconnect",
+          "description": "Delete a connected StalkChain API key",
+          "options": [
+            {
+              "type": 3,
+              "name": "for",
+              "description": "Whose key to delete",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Just me",
+                  "value": "me"
+                },
+                {
+                  "name": "This server (needs Manage Server)",
+                  "value": "server"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "name": "help",
+          "description": "List the commands and how to set up StalkChain"
+        }
+      ]
+    }
+  ]
+}
