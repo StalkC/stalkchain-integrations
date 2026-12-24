@@ -24,7 +24,7 @@ All of them call the same REST API: `POST https://data.stalkchain.com/api/v1/too
 | Sentry integrations | built: [`apps/sentry`](../apps/sentry) (#8) | [NEEDS-ANTOINE](../apps/sentry/NEEDS-ANTOINE.md): deploy, create public integration, video, Publish (~4 weeks review) |
 | Cloudflare EmDash plugins | built: [`apps/emdash`](../apps/emdash) (#4) | [NEEDS-ANTOINE](../apps/emdash/NEEDS-ANTOINE.md): Atmosphere account, `emdash-plugin login`, set publisher DID, publish |
 | Slack Marketplace | built: [`apps/slack`](../apps/slack) (#9) | [NEEDS-ANTOINE](../apps/slack/NEEDS-ANTOINE.md): deploy, create app from manifest, then reach 10 active workspaces before Slack accepts a submission |
-| Discord App Directory | built: [`apps/discord`](../apps/discord) | [NEEDS-ANTOINE](../apps/discord/NEEDS-ANTOINE.md): update the privacy policy, create the app, deploy, register commands, verify identity, link a Community server, enable Discovery |
+| Discord App Directory | built: [`apps/discord`](../apps/discord) (#11) | [NEEDS-ANTOINE](../apps/discord/NEEDS-ANTOINE.md): update the privacy policy, create the app, deploy, register commands, verify identity, link a Community server, enable Discovery |
 
 ## On hold (not built, by Antoine's decision 2026-12-17)
 
